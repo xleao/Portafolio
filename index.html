@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Jhostin Rodriguez | Portafolio de Ingeniería de Software & UX/UI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-error": "#690005",
+              "tertiary-container": "#6D2F3C", // Carmesí Dramático como contenedor terciario
+              "surface-container-high": "#2D3135", // Negro Carbón Gótico para superficies elevadas
+              "on-secondary-fixed-variant": "#1A2B59", // Azul Cobalto Profundo
+              "surface-tint": "#A68A64", // Oro Barroco Envejecido
+              "surface-bright": "#3E444A",
+              "tertiary-fixed": "#ffb2be",
+              "error-container": "#93000a",
+              "on-surface": "#e0e3e8",
+              "surface": "#101417",
+              "outline-variant": "#A68A64", // Oro Barroco
+              "secondary-fixed": "#1A2B59", // Azul Cobalto
+              "outline": "#7E868F", // Gris Piedra de la Bóveda
+              "primary-fixed-dim": "#A68A64",
+              "tertiary-fixed-dim": "#ffb2be",
+              "tertiary": "#6D2F3C", // Carmesí
+              "primary-fixed": "#D6BB8A", // Luz Dorada
+              "inverse-on-surface": "#2D3135", // Negro Carbón
+              "secondary": "#1A2B59", // Azul Cobalto
+              "on-tertiary-fixed-variant": "#6D2F3C",
+              "error": "#ffb4ab",
+              "surface-variant": "#2D3135", // Negro Carbón
+              "on-secondary": "#e0e3e8",
+              "surface-container": "#1c2024",
+              "surface-container-highest": "#2D3135",
+              "surface-container-lowest": "#0b0f12",
+              "on-secondary-fixed": "#e0e3e8",
+              "on-surface-variant": "#7E868F", // Gris Piedra
+              "on-primary-container": "#101417",
+              "on-error-container": "#ffdad6",
+              "secondary-fixed-dim": "#1A2B59",
+              "on-background": "#e0e3e8",
+              "on-primary-fixed": "#101417",
+              "on-tertiary-fixed": "#e0e3e8",
+              "on-primary-fixed-variant": "#D6BB8A",
+              "on-primary": "#101417",
+              "secondary-container": "#1A2B59",
+              "surface-dim": "#101417",
+              "surface-container-low": "#181c20",
+              "primary": "#A68A64", // Oro Barroco Envejecido
+              "inverse-surface": "#e0e3e8",
+              "inverse-primary": "#D6BB8A",
+              "on-tertiary-container": "#e0e3e8",
+              "primary-container": "#A68A64",
+              "on-secondary-container": "#e0e3e8",
+              "background": "#101417",
+              "on-tertiary": "#e0e3e8"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            "spacing": {
+              "gutter": "32px",
+              "container-max": "1200px",
+              "margin-lg": "64px",
+              "unit": "8px",
+              "section-gap": "128px"
+            },
+            "fontFamily": {
+              "headline-lg-mobile": ["EB Garamond"],
+              "body-md": ["Geist"],
+              "body-lg": ["Geist"],
+              "display-lg": ["EB Garamond"],
+              "label-caps": ["Geist"],
+              "headline-md": ["EB Garamond"],
+              "headline-lg": ["EB Garamond"]
+            },
+            "fontSize": {
+              "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "500"}],
+              "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+              "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+              "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+              "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+              "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+              "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+    
+    <style>
+        body {
+            background-color: #101417;
+            color: #e0e3e8;
+            overflow-x: hidden;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(166, 138, 100, 0.4);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .gold-border:hover {
+            border-color: rgba(214, 187, 138, 1); /* Éclat Doré Ligero */
+            box-shadow: 0 0 30px rgba(214, 187, 138, 0.15);
+        }
+
+        /* Baroque Flourish Shapes */
+        .flourish-corner {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #A68A64; /* Oro Barroco */
+            position: absolute;
+            pointer-events: none;
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .flourish-corner {
+            border-color: #D6BB8A; /* Éclat Doré */
+        }
+        .flourish-corner-tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+        .flourish-corner-tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+        .flourish-corner-bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; }
+        .flourish-corner-br { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+
+        .chiaroscuro-shadow {
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+        }
+
+        .filigree-accent {
+            width: 8px;
+            height: 8px;
+            background-color: #A68A64;
+            transform: rotate(45deg);
+            position: relative;
+        }
+        
+        .filigree-accent::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #A68A64, transparent);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(166, 138, 100, 0.1) 0%, transparent 70%);
+        }
+
+        .artifact-hover img {
+            filter: grayscale(80%) contrast(1.1);
+            transition: filter 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .artifact-hover:hover img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.05);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #0b0f12;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #A68A64;
+        }
+
+        /* Section Divider Ornaments */
+        .baroque-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 64px 0;
+        }
+        .baroque-divider::before, .baroque-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to var(--dir, right), transparent, #A68A64);
+        }
+        .baroque-divider::after { --dir: left; }
+
+        .ornament-leaf {
+            font-family: serif;
+            color: #A68A64;
+            font-size: 24px;
+            opacity: 0.8;
+        }
+
+        /* Subtle Background Texture */
+        .bg-texture {
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png");
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Smooth minimalist scroll animations */
+        .reveal-3d {
+            opacity: 0;
+            transform: translateY(30px) scale(0.99);
+            transition: opacity 1.6s cubic-bezier(0.1, 1, 0.1, 1), transform 1.6s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+        .reveal-3d.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Gold metal sheen shine sweep for buttons */
+        .btn-gold-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gold-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-25deg);
+            pointer-events: none;
+            transition: none;
+            z-index: 1;
+        }
+        .btn-gold-shine:hover::before {
+            left: 150%;
+            transition: all 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Radial custom Vitral Glows on hover for project cards */
+        .artifact-hover {
+            position: relative;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .artifact-hover::after {
+            content: '';
+            position: absolute;
+            inset: -24px;
+            background: radial-gradient(circle, rgba(166,138,100,0.12) 0%, transparent 70%);
+            opacity: 0;
+            z-index: -1;
+            pointer-events: none;
+            transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .artifact-hover:hover {
+            transform: translateY(-8px);
+        }
+        .artifact-hover:hover::after {
+            opacity: 1;
+        }
+        .artifact-hover.project-blue::after {
+            background: radial-gradient(circle, rgba(26,43,89,0.25) 0%, transparent 70%);
+        }
+        .artifact-hover.project-red::after {
+            background: radial-gradient(circle, rgba(109,47,60,0.25) 0%, transparent 70%);
+        }
+
+        /* Gothic corner bracket micro-animations */
+        .group:hover .flourish-corner-tl { transform: translate(-5px, -5px) scale(1.05); }
+        .group:hover .flourish-corner-tr { transform: translate(5px, -5px) scale(1.05); }
+        .group:hover .flourish-corner-bl { transform: translate(-5px, 5px) scale(1.05); }
+        .group:hover .flourish-corner-br { transform: translate(5px, 5px) scale(1.05); }
+
+        /* Staggered entrance fadeInUp for Hero elements */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .delay-100 { animation-delay: 100ms; transition-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; transition-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; transition-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; transition-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; transition-delay: 500ms; }
+
+
+    </style>
+</head>
+<body class="font-body-md text-body-md custom-scroll">
+<div class="bg-texture"></div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl z-50 bg-[#101417]/85 backdrop-blur-xl border border-[#A68A64]/20 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.6)] px-8 py-3 transition-all duration-300">
+    <div class="flex justify-between items-center w-full">
+        <a class="font-headline-md text-xl md:text-2xl text-primary tracking-tighter hover:text-primary transition-colors duration-300" href="#">Jhostin Rodriguez</a>
+        <div class="hidden md:flex items-center gap-8">
+            <a class="font-label-caps text-xs text-primary border-b border-primary pb-0.5" href="#portfolio">Portafolio</a>
+            <a class="font-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">Filosofía</a>
+            <a class="font-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300" href="#contact">Contacto</a>
+        </div>
+        <a href="mailto:leaoll1729@gmail.com" class="btn-gold-shine px-5 py-1.5 border border-[#A68A64]/40 rounded-full font-label-caps text-xs text-[#A68A64] hover:bg-[#A68A64]/10 transition-all duration-300 active:scale-95 inline-block text-center">
+            Email
+        </a>
+        <button class="md:hidden text-primary">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</nav>
+
+<main class="relative">
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center px-margin-lg relative overflow-hidden bg-background pt-24 pb-12">
+        <!-- Stained-Glass Gothic Vitral Glows (Backdrop) -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-1/4 -left-1/4 w-[75%] h-[75%] rounded-full bg-[radial-gradient(circle,rgba(26,43,89,0.18)_0%,transparent_70%)] animate-pulse" style="animation-duration: 8s;"></div>
+            <div class="absolute -bottom-1/4 -right-1/4 w-[75%] h-[75%] rounded-full bg-[radial-gradient(circle,rgba(109,47,60,0.18)_0%,transparent_70%)] animate-pulse" style="animation-duration: 10s;"></div>
+            <!-- Fine gold horizontal grid line -->
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A68A64]/10 to-transparent"></div>
+        </div>
+
+        <div class="text-center space-y-6 max-w-4xl relative z-10">
+            <!-- Header Label and Ornament -->
+            <div class="space-y-3 reveal-3d delay-100">
+                <div class="flex justify-center items-center gap-4 opacity-50">
+                    <div class="w-8 h-px bg-[#A68A64]"></div>
+                    <span class="text-[#A68A64] text-xs">✧</span>
+                    <div class="w-8 h-px bg-[#A68A64]"></div>
+                </div>
+                <span class="font-label-caps text-xs md:text-sm text-primary-fixed tracking-[0.3em] block uppercase">ESTUDIANTE DE INGENIERÍA DE SOFTWARE / DISEÑADOR UX UI</span>
+            </div>
+
+            <!-- Title -->
+            <div class="relative inline-block reveal-3d delay-200">
+                <h1 class="font-display-lg text-5xl sm:text-7xl md:text-[92px] leading-[1.05] text-on-surface relative z-10 tracking-tight">
+                    Ingeniería & <span class="italic text-primary font-serif">Elegancia</span>
+                </h1>
+            </div>
+
+            <!-- Description -->
+            <p class="font-body-lg text-on-surface-variant max-w-3xl mx-auto opacity-80 leading-relaxed text-sm md:text-lg reveal-3d delay-300">
+                Especializado en desarrollo <strong class="text-on-surface font-semibold">Full Stack</strong>. Creo sistemas robustos optimizando bases de datos y APIs backend, y diseño interfaces frontend reactivas y pulidas. Mi propósito es materializar soluciones complejas con lógica rigurosa y la riqueza visual de la estética barroca.
+            </p>
+
+            <!-- Tech Stack Pills (Clean, Floating style) -->
+            <div class="space-y-3 reveal-3d delay-400">
+                <span class="text-[10px] font-label-caps text-outline tracking-[0.3em] block uppercase opacity-60">Pila Tecnológica Consolidada</span>
+                <div class="flex flex-wrap justify-center gap-2.5 max-w-2xl mx-auto">
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">FastAPI</span>
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">React.js</span>
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">PostgreSQL</span>
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">Vue.js</span>
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">WebSockets</span>
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">Redis</span>
+                    <span class="px-4 py-1.5 text-[10px] font-label-caps tracking-widest text-[#D6BB8A] border border-[#A68A64]/20 rounded-full bg-[#1c2024]/40 hover:border-primary-fixed transition-all duration-300">D3.js</span>
+                </div>
+            </div>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 reveal-3d delay-500">
+                <a href="#portfolio" class="btn-gold-shine group relative px-8 py-3.5 overflow-hidden border border-[#A68A64] bg-[#A68A64]/10 text-primary hover:text-background transition-colors duration-500 rounded-full shadow-[0_0_15px_rgba(166,138,100,0.15)] flex items-center gap-2">
+                    <div class="absolute inset-0 bg-[#A68A64] translate-y-full group-hover:translate-y-0 transition-transform duration-500 rounded-full"></div>
+                    <span class="relative z-10 font-label-caps text-[11px] tracking-[0.2em] font-semibold">Explorar Artefactos</span>
+                    <span class="material-symbols-outlined relative z-10 text-sm group-hover:translate-y-1 transition-transform">arrow_downward</span>
+                </a>
+                <a href="#contact" class="btn-gold-shine px-8 py-3.5 border border-on-surface-variant/20 hover:border-[#A68A64] text-on-surface-variant hover:text-primary transition-all duration-300 rounded-full text-[11px] font-label-caps tracking-[0.2em]">
+                    Iniciar Conversación
+                </a>
+            </div>
+        </div>
+
+        <!-- Ornate flourish at the bottom of the section -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 opacity-30">
+            <div class="w-12 h-px bg-gradient-to-r from-transparent to-[#A68A64]"></div>
+            <span class="text-[#A68A64] text-sm">✥</span>
+            <div class="w-12 h-px bg-gradient-to-l from-transparent to-[#A68A64]"></div>
+        </div>
+    </section>
+
+    <!-- Project Gallery -->
+    <section class="py-section-gap px-margin-lg max-w-container-max mx-auto" id="portfolio">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-section-gap border-b border-[#A68A64]/20 pb-8 relative">
+            <div class="flex items-center gap-6">
+                <div class="hidden md:block w-8 h-8 border border-[#A68A64]/40 rotate-45 flex items-center justify-center">
+                    <div class="w-1 h-1 bg-[#A68A64]"></div>
+                </div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Artefactos Curados</h2>
+            </div>
+            <span class="font-label-caps text-label-caps text-outline italic tracking-[0.2em] mt-4 md:mt-0">001 — 004 PROYECTOS SELECCIONADOS</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-section-gap">
+            <!-- Project 1: IndexUNI -->
+            <div class="artifact-hover group reveal-3d project-blue">
+                <div class="relative mb-gutter">
+                    <!-- Baroque Frame identical to portafolio.html template -->
+                    <div class="flourish-corner flourish-corner-tl"></div>
+                    <div class="flourish-corner flourish-corner-tr"></div>
+                    <div class="flourish-corner flourish-corner-bl"></div>
+                    <div class="flourish-corner flourish-corner-br"></div>
+                    <div class="aspect-[4/5] overflow-hidden gold-border chiaroscuro-shadow relative bg-white flex items-center justify-center p-8">
+                        <img class="w-full h-full object-contain" src="portfolio/indexuni.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-40"></div>
+                    </div>
+                </div>
+                <div class="space-y-unit pl-2 border-l border-[#A68A64]/20 group-hover:border-[#D6BB8A] transition-colors">
+                    <div class="flex flex-wrap gap-2 text-[10px] font-label-caps text-primary-fixed tracking-widest uppercase">
+                        <span>ED-TECH</span>
+                        <span>/</span>
+                        <span>VUE.JS</span>
+                        <span>/</span>
+                        <span>FASTAPI</span>
+                        <span>/</span>
+                        <span>REDIS</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">IndexUNI</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant opacity-80 leading-relaxed text-sm">
+                        Plataforma web académica para la UNI que centraliza exámenes pasados y guías de estudio. Desarrollada con backend en FastAPI, colas en Redis, almacenamiento en Cloudflare R2 y frontend optimizado en Vue.js para soportar altos flujos de tráfico en épocas de exámenes.
+                    </p>
+                    <div class="pt-5">
+                        <a href="https://indexuni.site" target="_blank" rel="noopener noreferrer" class="btn-gold-shine group/btn inline-flex items-center gap-2 px-6 py-2.5 border border-[#A68A64]/40 hover:border-primary-fixed text-primary hover:text-[#101417] font-label-caps text-xs tracking-wider transition-all duration-300 rounded-full bg-[#A68A64]/5 hover:bg-[#A68A64] shadow-[0_0_10px_rgba(166,138,100,0.05)] hover:shadow-[0_0_15px_rgba(166,138,100,0.3)] active:scale-95">
+                            <span>Visitar Sitio Web</span>
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: EstacionU -->
+            <div class="artifact-hover group md:mt-32 reveal-3d project-blue">
+                <div class="relative mb-gutter">
+                    <!-- Baroque Frame identical to portafolio.html template -->
+                    <div class="flourish-corner flourish-corner-tl"></div>
+                    <div class="flourish-corner flourish-corner-tr"></div>
+                    <div class="flourish-corner flourish-corner-bl"></div>
+                    <div class="flourish-corner flourish-corner-br"></div>
+                    <div class="aspect-[4/5] overflow-hidden gold-border chiaroscuro-shadow relative bg-white flex items-center justify-center p-8">
+                        <img class="w-full h-full object-contain" src="portfolio/estacionu.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-40"></div>
+                    </div>
+                </div>
+                <div class="space-y-unit pl-2 border-l border-[#A68A64]/20 group-hover:border-[#D6BB8A] transition-colors">
+                    <div class="flex flex-wrap gap-2 text-[10px] font-label-caps text-primary-fixed tracking-widest uppercase">
+                        <span>NETWORKING</span>
+                        <span>/</span>
+                        <span>REACT</span>
+                        <span>/</span>
+                        <span>FASTAPI</span>
+                        <span>/</span>
+                        <span>WEBSOCKETS</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">EstacionU</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant opacity-80 leading-relaxed text-sm">
+                        Plataforma profesional universitaria que conecta el talento estudiantil de la UNI con la experiencia de mentores egresados. Implementa Coffee Chats interactivos con notificaciones en tiempo real vía WebSockets, FastAPI y base de datos PostgreSQL.
+                    </p>
+                    <div class="pt-5">
+                        <a href="https://estacionu.com" target="_blank" rel="noopener noreferrer" class="btn-gold-shine group/btn inline-flex items-center gap-2 px-6 py-2.5 border border-[#A68A64]/40 hover:border-primary-fixed text-primary hover:text-[#101417] font-label-caps text-xs tracking-wider transition-all duration-300 rounded-full bg-[#A68A64]/5 hover:bg-[#A68A64] shadow-[0_0_10px_rgba(166,138,100,0.05)] hover:shadow-[0_0_15px_rgba(166,138,100,0.3)] active:scale-95">
+                            <span>Visitar Sitio Web</span>
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Neuropsicologa Rodriguez -->
+            <div class="artifact-hover group reveal-3d project-red">
+                <div class="relative mb-gutter">
+                    <!-- Baroque Frame identical to portafolio.html template -->
+                    <div class="flourish-corner flourish-corner-tl"></div>
+                    <div class="flourish-corner flourish-corner-tr"></div>
+                    <div class="flourish-corner flourish-corner-bl"></div>
+                    <div class="flourish-corner flourish-corner-br"></div>
+                    <div class="aspect-[4/5] overflow-hidden gold-border chiaroscuro-shadow relative bg-white flex items-center justify-center p-8">
+                        <img class="w-full h-full object-contain" src="portfolio/saludmental.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-40"></div>
+                    </div>
+                </div>
+                <div class="space-y-unit pl-2 border-l border-[#A68A64]/20 group-hover:border-[#D6BB8A] transition-colors">
+                    <div class="flex flex-wrap gap-2 text-[10px] font-label-caps text-primary-fixed tracking-widest uppercase">
+                        <span>HEALTHCARE</span>
+                        <span>/</span>
+                        <span>NEXT.JS</span>
+                        <span>/</span>
+                        <span>REACT</span>
+                        <span>/</span>
+                        <span>UX-UI</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Neuropsicóloga Rodríguez</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant opacity-80 leading-relaxed text-sm">
+                        Consultorio clínico digital de salud mental para la Dra. Rodríguez. Integra un sistema interactivo de agendamiento inteligente y gestión de expedientes clínicos diseñado bajo altos estándares de usabilidad, legibilidad y accesibilidad para el paciente.
+                    </p>
+                    <div class="pt-5">
+                        <a href="https://neuropsicologarodriguez.com" target="_blank" rel="noopener noreferrer" class="btn-gold-shine group/btn inline-flex items-center gap-2 px-6 py-2.5 border border-[#A68A64]/40 hover:border-primary-fixed text-primary hover:text-[#101417] font-label-caps text-xs tracking-wider transition-all duration-300 rounded-full bg-[#A68A64]/5 hover:bg-[#A68A64] shadow-[0_0_10px_rgba(166,138,100,0.05)] hover:shadow-[0_0_15px_rgba(166,138,100,0.3)] active:scale-95">
+                            <span>Visitar Sitio Web</span>
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Analitika -->
+            <div class="artifact-hover group md:mt-32 reveal-3d project-red">
+                <div class="relative mb-gutter">
+                    <!-- Baroque Frame identical to portafolio.html template -->
+                    <div class="flourish-corner flourish-corner-tl"></div>
+                    <div class="flourish-corner flourish-corner-tr"></div>
+                    <div class="flourish-corner flourish-corner-bl"></div>
+                    <div class="flourish-corner flourish-corner-br"></div>
+                    <div class="aspect-[4/5] overflow-hidden gold-border chiaroscuro-shadow relative bg-white flex items-center justify-center p-12">
+                        <img class="w-full h-full object-contain" src="portfolio/analitika.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-40"></div>
+                    </div>
+                </div>
+                <div class="space-y-unit pl-2 border-l border-[#A68A64]/20 group-hover:border-[#D6BB8A] transition-colors">
+                    <div class="flex flex-wrap gap-2 text-[10px] font-label-caps text-primary-fixed tracking-widest uppercase">
+                        <span>DATA ANALYTICS</span>
+                        <span>/</span>
+                        <span>PYTHON</span>
+                        <span>/</span>
+                        <span>REACT</span>
+                        <span>/</span>
+                        <span>D3.JS</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">AnalitiKa</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant opacity-80 leading-relaxed text-sm">
+                        Dashboard de análisis estadístico de datos en tiempo real. Permite la carga de archivos propietarios `.analitika`, generación dinámica de gráficos complejos interactivos en D3.js y la exportación de reportes estructurados en Excel y Word.
+                    </p>
+                    <div class="pt-5">
+                        <a href="https://www.mediafire.com/file/99mp34ww89t1ytw/AnalitiKa.exe/file" target="_blank" rel="noopener noreferrer" class="btn-gold-shine group/btn inline-flex items-center gap-2 px-6 py-2.5 border border-[#A68A64]/40 hover:border-primary-fixed text-primary hover:text-[#101417] font-label-caps text-xs tracking-wider transition-all duration-300 rounded-full bg-[#A68A64]/5 hover:bg-[#A68A64] shadow-[0_0_10px_rgba(166,138,100,0.05)] hover:shadow-[0_0_15px_rgba(166,138,100,0.3)] active:scale-95">
+                            <span>Descargar Aplicación</span>
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-y-1 transition-transform duration-300">download</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="baroque-divider mt-section-gap">
+            <span class="ornament-leaf">❦</span>
+        </div>
+    </section>
+
+    <!-- Philosophy/About Section -->
+    <section class="py-section-gap bg-surface-container-lowest/50 relative overflow-hidden" id="about">
+        <div class="max-w-container-max mx-auto px-margin-lg grid grid-cols-1 lg:grid-cols-2 gap-section-gap items-center">
+            <div class="space-y-gutter relative z-10 reveal-3d">
+                <span class="font-label-caps text-label-caps text-primary tracking-[0.3em]">SOBRE MÍ Y FILOSOFÍA</span>
+                <h2 class="font-display-lg text-display-lg leading-tight text-on-surface">Lógica e Influencia.</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed text-justify mt-6">
+                    Estudiante de <strong class="text-on-surface font-semibold">Ingeniería de Sistemas en la UNI (FIIS)</strong>. Concibo el software como una herramienta de impacto social: la precisión de la lógica estructurando sistemas robustos y el lujo de la interfaz facilitando la vida de las personas.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant/80 max-w-xl italic border-l-2 border-[#A68A64]/30 pl-4 py-1">
+                    "El código adquiere valor real cuando genera influencia en los demás, diseñado no solo para computar, sino para ayudar y simplificar el entorno humano."
+                </p>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-[#A68A64]/10">
+                    <li class="flex items-center gap-4">
+                        <span class="text-[#A68A64] text-lg">🙿</span>
+                        <span class="font-label-caps text-label-caps">Orquestación Frontend Reactiva</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="text-[#A68A64] text-lg">🙿</span>
+                        <span class="font-label-caps text-label-caps">Arquitectura de Software y APIs</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="text-[#A68A64] text-lg">🙿</span>
+                        <span class="font-label-caps text-label-caps">Desarrollo Eficiente Asistido por IA</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="text-[#A68A64] text-lg">🙿</span>
+                        <span class="font-label-caps text-label-caps">Modelamiento y Optimización SQL</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <!-- Ornate Frame for Image identical to template -->
+                <div class="absolute -inset-4 border border-[#A68A64]/20 pointer-events-none"></div>
+                <div class="absolute -inset-2 border border-[#A68A64]/40 pointer-events-none"></div>
+                <div class="relative chiaroscuro-shadow gold-border p-4 bg-[#0b0f12] reveal-3d">
+                    <div class="aspect-square relative overflow-hidden group">
+                        <img class="w-full h-full object-cover grayscale opacity-70 group-hover:opacity-100 transition-opacity duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfIbdymQuZ-rrad-JikqIBBh0yrB2yZL5GdxX8ZyOz9whdMbaSdbr8gLcFJbJch_35ua5HH3Pk70ZAkFJLVTAPEo9ljomlmFVz9hyhrtz5MdX7nTHcZ_Xxaks3a-FBVFegBOT11QJAKmcOvqywbLWNzIhbwC4hutUmCcBHpEeyHDCjR7OzWBrjdaZG75mVcMO8IFhEa3NGKsjCAbntt-_yhHWKTjY21nsCr7QjqCmt5lmtzoWURPGkno3QhJWZKe_yXfgcLvFojSI"/>
+                        <!-- Inner Filigree -->
+                        <div class="absolute inset-0 border-[20px] border-transparent group-hover:border-[#A68A64]/5 transition-all duration-700 pointer-events-none"></div>
+                    </div>
+                    <!-- Floating Corner Accents -->
+                    <div class="absolute -top-6 -right-6 w-20 h-20 flex items-center justify-center">
+                        <div class="w-full h-full border border-[#A68A64]/30 rotate-45 flex items-center justify-center">
+                            <div class="w-1/2 h-1/2 border border-[#A68A64]/20 rotate-45"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-section-gap px-margin-lg max-w-4xl mx-auto text-center reveal-3d" id="contact">
+        <div class="space-y-gutter">
+            <span class="font-label-caps text-label-caps text-primary tracking-[0.5em]">COMISIONAR UN PROYECTO</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Esculpamos el futuro digital.</h2>
+            <div class="flex items-center justify-center gap-4 py-8">
+                <div class="w-24 h-px bg-gradient-to-r from-transparent to-[#A68A64]"></div>
+                <span class="text-[#A68A64]">🙴</span>
+                <div class="w-24 h-px bg-gradient-to-l from-transparent to-[#A68A64]"></div>
+            </div>
+            
+            <form id="contact-form" class="space-y-gutter text-left mt-12 bg-surface-container/30 p-10 gold-border shadow-xl reveal-3d">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-2 group">
+                        <label class="font-label-caps text-label-caps text-outline group-focus-within:text-primary transition-colors">NOMBRE COMPLETO</label>
+                        <input class="w-full bg-transparent border-0 border-b border-[#A68A64]/30 focus:border-primary focus:ring-0 text-on-surface transition-all py-4 placeholder:text-outline/30" placeholder="Firma tu correspondencia" type="text" required/>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="font-label-caps text-label-caps text-outline group-focus-within:text-primary transition-colors">CORREO ELECTRÓNICO</label>
+                        <input class="w-full bg-transparent border-0 border-b border-[#A68A64]/30 focus:border-primary focus:ring-0 text-on-surface transition-all py-4 placeholder:text-outline/30" placeholder="tu@correspondencia.com" type="email" required/>
+                    </div>
+                </div>
+                <div class="space-y-2 group">
+                    <label class="font-label-caps text-label-caps text-outline group-focus-within:text-primary transition-colors">DETALLE DEL PROYECTO</label>
+                    <textarea class="w-full bg-transparent border-0 border-b border-[#A68A64]/30 focus:border-primary focus:ring-0 text-on-surface transition-all py-4 resize-none placeholder:text-outline/30" placeholder="Describe tu visión arquitectónica o funcional de software..." rows="4" required></textarea>
+                </div>
+                <div class="pt-8 flex justify-center flex-col items-center gap-4">
+                    <button class="btn-gold-shine group relative px-16 py-5 border border-[#A68A64] overflow-hidden bg-transparent" type="submit">
+                        <div class="absolute inset-0 bg-[#A68A64] translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                        <span class="relative z-10 font-label-caps text-label-caps text-[#A68A64] group-hover:text-background transition-colors tracking-[0.2em]">Enviar Consulta</span>
+                    </button>
+                    <p id="form-status" class="font-label-caps text-[11px] text-[#D6BB8A] tracking-wider hidden transition-all duration-300"></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    
+    <!-- Footer -->
+    <footer class="w-full py-section-gap bg-[#0b0f12] border-t border-[#A68A64]/20 flex flex-col items-center justify-center gap-gutter px-margin-lg text-center relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-8 bg-[#0b0f12]">
+            <span class="text-[#A68A64] text-xl">✥</span>
+        </div>
+        <h4 class="font-headline-md text-headline-md text-primary mt-8">Jhostin Rodriguez</h4>
+        <div class="flex gap-gutter items-center">
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-500" href="tel:+51943836076">Contacto</a>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-gutter opacity-40 text-xs tracking-widest uppercase">
+            © 2026 Jhostin Rodriguez
+        </p>
+        <div class="mt-12 flex gap-4 items-center opacity-40">
+            <div class="w-8 h-px bg-[#A68A64]"></div>
+            <span class="ornament-leaf text-sm">❧</span>
+            <div class="w-8 h-px bg-[#A68A64]"></div>
+        </div>
+    </footer>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll reveal observer
+        const revealElements = document.querySelectorAll('.reveal-3d');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, { threshold: 0.01 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Smooth anchor navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Contact Form -> Direct WhatsApp Message
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const nameInput = contactForm.querySelector('input[placeholder="Firma tu correspondencia"]');
+                const emailInput = contactForm.querySelector('input[placeholder="tu@correspondencia.com"]');
+                const detailInput = contactForm.querySelector('textarea');
+                
+                const name = nameInput ? nameInput.value.trim() : '';
+                const email = emailInput ? emailInput.value.trim() : '';
+                const details = detailInput ? detailInput.value.trim() : '';
+                
+                // Construct and URL encode WhatsApp message in a clean, organized text-only format
+                const text = `*NUEVA CONSULTA - PORTAFOLIO*\n\n*Nombre:* ${name}\n*Correo:* ${email}\n\n*Detalle del Proyecto:*\n${details}\n\n---\n_Mensaje enviado desde el Portafolio Web_`;
+                const encodedText = encodeURIComponent(text);
+                const whatsappUrl = `https://wa.me/51943836076?text=${encodedText}`;
+                
+                formStatus.textContent = '✥ REDIRIGIENDO A WHATSAPP... ✥';
+                formStatus.classList.remove('hidden');
+                
+                // Redirect in a new tab
+                window.open(whatsappUrl, '_blank');
+                
+                setTimeout(() => {
+                    contactForm.reset();
+                    formStatus.classList.add('hidden');
+                }, 2000);
+            });
+        }
+    });
+</script>
+</body>
+</html>
